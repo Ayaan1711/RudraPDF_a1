@@ -1,0 +1,90 @@
+/* Fallback shown when a render error is caught by ErrorBoundary. */
+
+.crash {
+  width: 100%;
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 26px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid rgba(251, 113, 133, 0.28);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.crash-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--danger);
+  background: rgba(251, 113, 133, 0.12);
+}
+
+.crash h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.crash p {
+  margin: 0;
+  max-width: 420px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.crash .crash-msg {
+  max-width: 100%;
+  max-height: 84px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  color: #fda4af;
+  word-break: break-word;
+}
+
+.crash .btn-row {
+  margin-top: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.crash-page {
+  height: 100%;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+}
+
+.crash-page .crash {
+  margin: 0;
+}
+
+/* Sits in place of a single page, at that page's rendered size. */
+.crash.compact {
+  max-width: none;
+  margin: 0;
+  height: 100%;
+  padding: 18px;
+  gap: 7px;
+  justify-content: center;
+  border-style: dashed;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.crash.compact h3 {
+  font-size: 13px;
+}
+
+.crash.compact p {
+  font-size: 11px;
+}

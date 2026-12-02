@@ -1,0 +1,18 @@
+﻿RudraPDF - source package
+=========================
+
+1. Extract this folder somewhere on the second laptop.
+2. Open the extracted RudraPDF folder in Freebuff as the project.
+3. In the terminal, run one of:
+      bun install
+      npm install
+4. Start the app:
+      bun run dev
+      npm run dev
+5. Open http://localhost:3000
+
+For a desktop build:
+      bun run desktop
+
+The app runs locally. No account, upload, subscription or watermark is required.
+OCR data is included under public/ocr.
