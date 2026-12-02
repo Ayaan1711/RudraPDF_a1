@@ -12,6 +12,7 @@ interface Props {
   fileName: string;
   pageCount: number;
   bytesSize: number;
+  dirty?: boolean;
   onOpenSecurity: () => void;
   onClose: () => void;
 }
@@ -28,6 +29,7 @@ export default function RightPanel({
   fileName,
   pageCount,
   bytesSize,
+  dirty,
   onOpenSecurity,
   onClose,
 }: Props) {
@@ -203,7 +205,7 @@ export default function RightPanel({
               <div className="kv"><span>Name</span><b style={{ maxWidth: 150, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fileName}</b></div>
               <div className="kv"><span>Pages</span><b>{pageCount}</b></div>
               <div className="kv"><span>Size</span><b>{formatBytes(bytesSize)}</b></div>
-              <div className="kv"><span>Saved</span><b>Not yet</b></div>
+              <div className="kv"><span>Saved</span><b>{dirty ? 'Not yet' : 'Saved'}</b></div>
             </div>
 
             <div className="right-section">

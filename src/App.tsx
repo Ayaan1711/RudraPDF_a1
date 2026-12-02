@@ -208,6 +208,8 @@ export default function App() {
   const [visiblePages, setVisiblePages] = useState<Set<number>>(() => new Set([0]));
 
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const topbarRef = useRef<HTMLElement>(null);
+  const statusbarRef = useRef<HTMLElement>(null);
   const pageEls = useRef<(HTMLDivElement | null)[]>([]);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const passwordResolver = useRef<((value: string | null) => void) | null>(null);
@@ -931,6 +933,22 @@ export default function App() {
     return () => observer.disconnect();
   }, [doc]);
 
+  // Phone top bars and status bars can wrap to two lines, so the fixed
+  // drawers must follow their real height rather than a hard-coded value.
+  useEffect(() => {
+    const update = () => {
+      if (topbarRef.current)
+        document.documentElement.style.setProperty('--topbar-h', `${topbarRef.current.offsetHeight}px`);
+      if (statusbarRef.current)
+        document.documentElement.style.setProperty('--statusbar-h', `${statusbarRef.current.offsetHeight}px`);
+    };
+    const ro = new ResizeObserver(update);
+    if (topbarRef.current) ro.observe(topbarRef.current);
+    if (statusbarRef.current) ro.observe(statusbarRef.current);
+    update();
+    return () => ro.disconnect();
+  }, [doc]);
+
   // Pages are painted only while they are close to the viewport, and the window
   // is derived from the scroll geometry below rather than from an
   // IntersectionObserver - which stays correct even when frames are throttled.
@@ -1140,7 +1158,7 @@ export default function App() {
         }
       }}
     >
-      <header className="topbar">
+      <header className="topbar" ref={topbarRef}>
         <div className="brand">
           <div className="brand-mark">R</div>
           <div className="brand-name">
@@ -1364,6 +1382,7 @@ export default function App() {
               fileName={doc.name}
               pageCount={sizes.length}
               bytesSize={doc.bytes.length}
+              dirty={doc.dirty}
               onOpenSecurity={() => setToolkit({ open: true, tab: 'security' })}
               onClose={() => setRightOpen(false)}
             />
@@ -1373,7 +1392,7 @@ export default function App() {
       )}
 
       {doc && pdf && (
-        <footer className="statusbar">
+        <footer className="statusbar" ref={statusbarRef}>
           <span className="status-dot" />
           <span>Local only</span>
           <span className="status-opt">{formatBytes(doc.bytes.length)}</span>
