@@ -573,6 +573,12 @@ export default function PageView(props: Props) {
 
   const bounds = selected ? annotBounds(selected) : null;
   const hs = 7 / Math.max(scale, 0.2);
+  // A page zoomed down to a phone's fit-width has no room for a legible caret
+  // inside the mark-up box, and a control under 16px makes iOS zoom the whole
+  // page on focus, so the editor becomes a fixed bottom sheet there.
+  const narrow = typeof window !== 'undefined' && window.innerWidth < 600;
+  // The editor is always readable; the stored point size is what gets exported.
+  const editorFont = Math.max(16, editing ? editing.fontSize * scale : 16);
 
   return (
     <div
@@ -641,17 +647,30 @@ export default function PageView(props: Props) {
       {editing && (editing.kind === 'text' || editing.kind === 'note') && (
         <textarea
           ref={textareaRef}
-          className="text-edit"
+          className={`text-edit${narrow ? ' sheet' : ''}`}
           style={{
-            left: `${(editing.x / pageSize.width) * 100}%`,
-            top: `${(editing.y / pageSize.height) * 100}%`,
-            width: `${(Math.max(editing.w, 40) / pageSize.width) * 100}%`,
-            minHeight: `${Math.max(editing.h, editing.fontSize * 1.6) * scale}px`,
-            fontSize: `${editing.fontSize * scale}px`,
             color: editing.color,
-            background: editing.kind === 'note' ? '#fff7c2' : 'rgba(255,255,255,0.97)',
-            padding: editing.kind === 'note' ? `${4 * scale}px` : `${2 * scale}px`,
             fontFamily: cssFont(editing.fontFamily, editing.bold, editing.italic),
+            ...(narrow
+              ? {
+                  left: 8,
+                  right: 8,
+                  bottom: 52,
+                  background: editing.kind === 'note' ? '#fff7c2' : '#ffffff',
+                  minHeight: 96,
+                  maxHeight: '45vh',
+                  fontSize: 16,
+                  padding: 10,
+                }
+              : {
+                  background: editing.kind === 'note' ? '#fff7c2' : 'rgba(255,255,255,0.97)',
+                  left: `${(editing.x / pageSize.width) * 100}%`,
+                  top: `${(editing.y / pageSize.height) * 100}%`,
+                  width: `${(Math.max(editing.w, 40) / pageSize.width) * 100}%`,
+                  minHeight: `${Math.max(editing.h * scale, editorFont * 1.5)}px`,
+                  fontSize: `${editorFont}px`,
+                  padding: editing.kind === 'note' ? `${Math.max(4 * scale, 3)}px` : `${Math.max(2 * scale, 2)}px`,
+                }),
           }}
           value={editing.text ?? ''}
           placeholder={editing.kind === 'text' ? 'Type text…' : 'Write a note…'}

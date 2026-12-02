@@ -30,12 +30,16 @@
 
 /* ------------------------------- toolkit ------------------------------- */
 
-.dialog.toolkit {
-  width: 860px;
+/* Three classes so this outranks the generic `.dialog.wide` no matter which
+   stylesheet the bundler emits last, and cap it to the viewport so a phone
+   never gets a dialog wider than its screen. */
+.dialog.wide.toolkit {
+  width: min(860px, calc(100vw - 24px));
 }
 
 .tk-body {
   display: flex;
+  min-width: 0;
   min-height: 430px;
   max-height: 66vh;
 }
@@ -334,8 +338,10 @@ input[type='file'].text-input {
   }
   .tk-tab {
     white-space: nowrap;
+    min-height: 40px;
   }
-  .dialog.toolkit {
+  .dialog.wide.toolkit {
     width: 100%;
   }
 }
+

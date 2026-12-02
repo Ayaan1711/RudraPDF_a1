@@ -1384,8 +1384,7 @@ export default function App() {
               <ChevronLeft size={12} />
             </button>
             <input
-              className="num-input"
-              style={{ width: 42, height: 21 }}
+              className="num-input page-num"
               value={currentPage + 1}
               onChange={(e) => goToPage((Number(e.target.value) || 1) - 1)}
               aria-label="Current page"

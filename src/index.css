@@ -43,12 +43,20 @@
   --track: #2a3444;
   --sunken: rgba(0, 0, 0, 0.18);
   --backdrop: rgba(3, 6, 10, 0.68);
+  --statusbar-h: 28px;
   --glow: rgba(108, 140, 255, 0.07);
   --primary-1: #7b95ff;
   --primary-2: #5c7cff;
   --primary-hover-1: #8ba3ff;
   --primary-hover-2: #6a88ff;
   color-scheme: dark;
+}
+
+/* Touch devices need a taller status bar to hold thumb-sized controls. */
+@media (pointer: coarse) {
+  :root {
+    --statusbar-h: 48px;
+  }
 }
 
 html,
@@ -651,6 +659,11 @@ input[type='range']::-webkit-slider-thumb {
   text-align: center;
 }
 
+.statusbar .page-num {
+  width: 42px;
+  height: 21px;
+}
+
 .text-input,
 .select-input,
 .textarea-input {
@@ -840,6 +853,17 @@ button,
   font-family: Helvetica, Arial, sans-serif;
 }
 
+/* On a phone the in-page editor becomes a bottom sheet: a page zoomed out to
+   41% has no room for a 16px caret inside a mark-up box. */
+.text-edit.sheet {
+  position: fixed;
+  z-index: 130;
+  border-radius: 10px;
+  overflow: auto;
+  line-height: 1.35;
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.5);
+}
+
 .page-gap {
   color: transparent;
   height: 1px;
@@ -931,8 +955,8 @@ button,
 /* ---------------------------- status bar ---------------------------- */
 
 .statusbar {
-  height: 28px;
-  flex: 0 0 28px;
+  height: var(--statusbar-h);
+  flex: 0 0 var(--statusbar-h);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -1576,7 +1600,7 @@ button,
   .side-panel {
     position: fixed;
     top: 54px;
-    bottom: 28px;
+    bottom: var(--statusbar-h);
     left: 50px;
     z-index: 60;
     width: min(300px, calc(100vw - 58px));
@@ -1599,7 +1623,7 @@ button,
   .drawer-backdrop {
     display: block;
     position: fixed;
-    inset: 54px 0 28px 50px;
+    inset: 54px 0 var(--statusbar-h) 50px;
     z-index: 55;
     background: var(--backdrop);
   }
@@ -1622,7 +1646,7 @@ button,
     position: fixed;
     top: 54px;
     right: 0;
-    bottom: 28px;
+    bottom: var(--statusbar-h);
     z-index: 60;
     width: min(300px, 88vw);
     border-left: 1px solid var(--line-strong);
@@ -1664,7 +1688,7 @@ button,
     top: 50px;
   }
   .drawer-backdrop {
-    inset: 50px 0 28px 50px;
+    inset: 50px 0 var(--statusbar-h) 50px;
   }
   .statusbar {
     gap: 9px;
@@ -1789,4 +1813,86 @@ button,
   .print-view { display: block !important; position: absolute; top: 0; left: 0; width: 100%; }
   .print-view img { width: 100%; height: auto; page-break-after: always; display: block; }
   .print-view img:last-child { page-break-after: auto; }
+}
+
+/* ------------------------- touch-sized controls ------------------------- */
+/* Phones and tablets get thumb-sized hit boxes. These live at the end of the
+   sheet so they beat the earlier compact sizes on source order alone; the
+   status bar grows with them rather than clipping them. */
+@media (pointer: coarse) {
+  /* Eight thumb-sized actions plus the brand no longer fit a 390px bar, so the
+     bar scrolls instead of squeezing the targets. The theme menu is fixed and
+     therefore not clipped by it. */
+  .topbar {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar::-webkit-scrollbar {
+    display: none;
+  }
+  .topbar-spacer {
+    display: none;
+  }
+  .btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .tool {
+    width: auto;
+    min-width: 44px;
+    height: 44px;
+  }
+  .rail-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .mini-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .swatch {
+    width: 44px;
+    height: 44px;
+  }
+  /* The ribbon must scroll, not squeeze the style controls until the swatches
+     stack into a column. */
+  .style-group {
+    flex: 0 0 auto;
+  }
+  .style-group .field {
+    flex: 0 0 auto;
+  }
+  .zoom-label {
+    height: 44px;
+    min-width: 56px;
+    font-size: 12px;
+  }
+  .statusbar .num-input.page-num {
+    width: 56px;
+    height: 44px;
+    font-size: 15px;
+  }
+  .text-input,
+  .select-input,
+  .textarea-input,
+  .num-input {
+    min-height: 44px;
+  }
+  .tk-tab {
+    min-height: 44px;
+  }
+  .seg button {
+    min-height: 44px;
+  }
+  .theme-item {
+    min-height: 44px;
+  }
+  .check-row input[type='checkbox'] {
+    width: 22px;
+    height: 22px;
+  }
+  .check-row {
+    min-height: 44px;
+    align-items: center;
+  }
 }
